@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Swaleha Khan | Data Science & AI/ML</title>
-<meta name="claude:search" content="Personal portfolio of Swaleha Khan, a B.Tech AI & Data Science student in Bhopal. Features an interactive clustering animation in the hero, a word-by-word text reveal, a stem that draws down the page and blooms into a flower, expandable project cards, skills that highlight related projects, certifications that stack as you scroll, and contact links. Looks like a developer or data scientist portfolio site.">
+<meta name="claude:search" content="Personal portfolio of Swaleha Khan, a B.Tech AI & Data Science student in Bhopal. Features an interactive clustering animation in the hero, a word-by-word text reveal, a stem that draws down the page and blooms into a flower, expandable project cards, skills that highlight related projects, a compact grid of certifications, and contact links. Looks like a developer or data scientist portfolio site.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,18 +77,21 @@ main{position:relative}main>section{position:relative;z-index:1}
 #vine{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
 #vp{fill:none;stroke:var(--c1);stroke-width:5;stroke-linecap:round;opacity:.55}
 .pt{transform-box:fill-box;transform-origin:50% 100%}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
-.cc{border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:190px;border:2px solid var(--line)}
-.cc small{font-size:.95rem;font-weight:600}.cc h3{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.12;letter-spacing:-.01em;margin-bottom:6px}.cc p{margin:0;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+.cc{border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:150px;border:2px solid var(--line);transition:transform .2s}
+.cc:hover{transform:translateY(-4px)}
+.cc small{font-size:.9rem;font-weight:600}.cc h3{font-size:1.15rem;line-height:1.2;margin-bottom:6px}.cc p{margin:0;font-size:.95rem;font-weight:500}
 .k0{background:var(--c1);color:#252422;border-color:var(--c1)}.k1{background:var(--surface);color:var(--ink)}.k2{background:#403d39;color:#fffcf2;border-color:#403d39}.k3{background:#ccc5b9;color:#252422;border-color:#ccc5b9}
-.count{display:none}
-.js .stack{height:calc(var(--n)*55vh + 45vh)}
-.js .stage{position:sticky;top:0;height:100svh;display:grid;align-content:center;overflow:clip}
-.js .cards{display:block;position:relative;width:min(88vw,440px);height:min(58vh,340px);margin:0 auto}
-.js .cc{position:absolute;inset:0;box-shadow:0 18px 40px -16px rgba(37,36,34,.5);will-change:transform}
-.js .count{display:block;text-align:center;color:var(--mute);margin:24px 0 0;font-weight:600}
 @media(max-width:760px){.hero-in,.two{grid-template-columns:1fr}.photo{order:-1;width:200px;justify-self:start}.ln:nth-child(2){margin-left:3vw}.ln:nth-child(3){margin-left:6vw}.ln:nth-child(4){margin-left:9vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.cc{position:relative;overflow:hidden}
+.cc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.35),transparent 60%)}
+.cc:hover::after{opacity:1}
+.js .cards:not(.on) .cc{opacity:0}
+.js .cards.on .cc{animation:deal .6s cubic-bezier(.2,.8,.3,1.2) backwards}
+@keyframes deal{from{opacity:0;transform:translateY(50px) rotate(-6deg) scale(.9)}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
 </head>
@@ -113,7 +116,7 @@ main{position:relative}main>section{position:relative;z-index:1}
 <section id="statement"><div class="wrap"><p class="words"><span class="ln">I turn messy data</span><span class="ln">into clear decisions,</span><span class="ln">and decisions into</span><span class="ln">working apps.</span></p></div></section>
 <section id="about"><div class="wrap two">
 <div><h2>About me</h2>
-<p>I like finding patterns that lead to better decisions. I’m a B.Tech student in CSE (AI & Data Science) in Bhopal, and I learn by building: a Random Forest classifier behind a Django app, a campus analytics platform, an AI assistant for government schemes.</p>
+<p>I like finding patterns that lead to better decisions. I’m a B.Tech student in CSE (AI & Data Science) in Bhopal, and I learn by building: a Random Forest classifier behind a Django app, a campus analytics platform, an AI assistant for government schemes, a voice study buddy and a movie recommender.</p>
 <p>I value curiosity, steady self-improvement and work that is useful to real people.</p>
 <div class="tl"><h3>GirlScript Summer of Code</h3><p class="meta">Contributor, Open Source Track · Mar–Aug 2026</p></div>
 <div class="tl"><h3>Training</h3><p class="meta">Four technical trainings during semester breaks: C, Python, web development, and Django/Flask with ML integration.</p></div></div>
@@ -124,20 +127,20 @@ main{position:relative}main>section{position:relative;z-index:1}
 <h2>Projects</h2>
 <p class="note" id="note">Tip: pick a skill in the next section and the projects that use it light up here.</p>
 <div class="grid">
-<article class="card proj" data-tags="python flask mysql pandas plotly matplotlib data analytics">
+<article class="card proj" data-tags="python flask mysql sql pandas plotly matplotlib data analytics">
 <h3>CampusPulse</h3><p class="meta">Student feedback and campus issue analytics platform</p>
 <div class="tags"><span>Flask</span><span>MySQL</span><span>Pandas</span><span>Plotly</span></div>
 <p style="margin:0">Students report issues and give anonymous feedback; admins see where satisfaction is low and which problems keep coming back.</p>
 <div class="more"><div><ul><li>Dashboard of department satisfaction, issue categories and monthly resolution trends.</li><li>Community feed with replies, moderation and status tracking from submission to resolution.</li><li>Role-based administration.</li></ul></div></div>
-<div class="lk"><a href="https://campus-pulse2.onrender.com" target="_blank" rel="noopener">Open live demo</a><a href="https://github.com/Swaleha-Khan1/campus-pulse2" target="_blank" rel="noopener">View code on GitHub</a></div>
+<div class="lk"><a href="https://github.com/Swaleha-Khan1/campus-pulse2" target="_blank" rel="noopener">View code on GitHub</a></div>
 <button class="tog" aria-expanded="false">Show details</button></article>
 
-<article class="card proj" data-tags="python django scikit-learn machine learning data science">
-<h3>Glass Type Prediction System</h3><p class="meta">Machine learning web app</p>
-<div class="tags"><span>Django</span><span>Scikit-learn</span><span>Random Forest</span></div>
-<p style="margin:0">Enter 9 chemical properties and get the glass type back instantly.</p>
-<div class="more"><div><ul><li>Classifies glass into 7 types, such as windows, containers and headlamps.</li><li>Random Forest model integrated into a Django backend for real-time predictions.</li></ul></div></div>
-<div class="lk"><a href="https://github.com/Swaleha-Khan1/GlassModel" target="_blank" rel="noopener">View code on GitHub</a></div>
+<article class="card proj" data-tags="python streamlit ollama embeddings ai">
+<h3>Jarvis Study Buddy</h3><p class="meta">Voice AI study assistant</p>
+<div class="tags"><span>Python</span><span>Streamlit</span><span>Ollama</span><span>Embeddings</span></div>
+<p style="margin:0">A local-LLM app that answers from your uploaded notes, then quizzes you and gives feedback.</p>
+<div class="more"><div><ul><li>Voice input and voice output.</li><li>Embedding-based retrieval for longer notes.</li></ul></div></div>
+<div class="lk"><a href="https://github.com/Swaleha-Khan1/Mini-Jarvis-Study-Buddy" target="_blank" rel="noopener">View code on GitHub</a></div>
 <button class="tog" aria-expanded="false">Show details</button></article>
 
 <article class="card proj" data-tags="python ai machine learning javascript">
@@ -148,25 +151,33 @@ main{position:relative}main>section{position:relative;z-index:1}
 <div class="lk"><a href="https://nidhi-sahayak.vercel.app/" target="_blank" rel="noopener">Open live demo</a><a href="https://github.com/Swaleha-Khan1/nidhi-sahayak" target="_blank" rel="noopener">View code on GitHub</a></div>
 <button class="tog" aria-expanded="false">Show details</button></article>
 
-<article class="card proj" data-tags="javascript html5 css3 web development">
-<h3>Weather Website and Portfolio</h3><p class="meta">Front-end projects</p>
-<div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
-<p style="margin:0">Search any location and see live conditions fetched from a weather API.</p>
-<div class="more"><div><ul><li>Real-time data loaded dynamically with JavaScript.</li><li>A responsive personal portfolio focused on clean UI and smooth navigation.</li></ul></div></div>
-<div class="lk"><a href="https://swaleha-khan1.github.io/Weather/" target="_blank" rel="noopener">Open live demo</a><a href="https://github.com/Swaleha-Khan1/Weather" target="_blank" rel="noopener">View code on GitHub</a></div>
+<article class="card proj" data-tags="python django scikit-learn machine learning data science">
+<h3>Glass Type Prediction System</h3><p class="meta">Machine learning web app</p>
+<div class="tags"><span>Django</span><span>Scikit-learn</span><span>Random Forest</span></div>
+<p style="margin:0">Enter 9 chemical properties and get the glass type back instantly.</p>
+<div class="more"><div><ul><li>Classifies glass into 7 types, such as windows, containers and headlamps.</li><li>Random Forest model integrated into a Django backend for real-time predictions.</li></ul></div></div>
+<div class="lk"><a href="https://github.com/Swaleha-Khan1/GlassModel" target="_blank" rel="noopener">View code on GitHub</a></div>
+<button class="tog" aria-expanded="false">Show details</button></article>
+
+<article class="card proj" data-tags="python scikit-learn gradio machine learning data science">
+<h3>CineMatch</h3><p class="meta">Movie recommendation system</p>
+<div class="tags"><span>Python</span><span>Scikit-learn</span><span>SVD</span><span>Gradio</span></div>
+<p style="margin:0">Compares popularity, content-based, item-item and SVD recommenders on 100,000+ MovieLens ratings.</p>
+<div class="more"><div><ul><li>Tuned on a validation split, raising test Precision@10 from 0.060 (popularity baseline) to 0.090.</li><li>Animated web app with TMDB posters, genre filtering and similar-movie explanations.</li></ul></div></div>
+<div class="lk"><a href="https://swaleha-khan1.github.io/Movie-Recommender/" target="_blank" rel="noopener">Open live demo</a><a href="https://github.com/Swaleha-Khan1/Movie-Recommender" target="_blank" rel="noopener">View code on GitHub</a></div>
 <button class="tog" aria-expanded="false">Show details</button></article>
 </div></div></section>
 
 <section id="skills"><div class="wrap"><h2>Skills</h2>
 <div class="sk">
-<div><h3>Languages</h3><div class="chips"><button class="chip" data-k="python">Python</button><button class="chip" data-k="c">C</button><button class="chip" data-k="c++">C++</button><button class="chip" data-k="r">R</button></div></div>
+<div><h3>Languages</h3><div class="chips"><button class="chip" data-k="python">Python</button><button class="chip" data-k="c">C</button><button class="chip" data-k="c++">C++</button><button class="chip" data-k="r">R</button><button class="chip" data-k="php">PHP</button><button class="chip" data-k="sql">SQL</button></div></div>
 <div><h3>Data analytics</h3><div class="chips"><button class="chip" data-k="excel">Excel</button><button class="chip" data-k="power bi">Power BI</button><button class="chip" data-k="pandas">Pandas</button><button class="chip" data-k="plotly">Plotly</button><button class="chip" data-k="matplotlib">Matplotlib</button></div></div>
-<div><h3>Data science and ML</h3><div class="chips"><button class="chip" data-k="data science">Data science</button><button class="chip" data-k="machine learning">Machine learning</button><button class="chip" data-k="scikit-learn">Scikit-learn</button></div></div>
-<div><h3>Web</h3><div class="chips"><button class="chip" data-k="html5">HTML5</button><button class="chip" data-k="css3">CSS3</button><button class="chip" data-k="javascript">JavaScript</button><button class="chip" data-k="django">Django</button><button class="chip" data-k="flask">Flask</button><button class="chip" data-k="mysql">MySQL</button></div></div>
-<div><h3>Tools and soft skills</h3><div class="chips"><button class="chip" data-k="vs code">VS Code</button><button class="chip" data-k="colab">Google Colab</button><button class="chip" data-k="jupyter">Jupyter Notebook</button><button class="chip" data-k="x">Technical presentation</button><button class="chip" data-k="x">Problem solving</button><button class="chip" data-k="x">Teamwork</button></div></div>
+<div><h3>Data science and ML</h3><div class="chips"><button class="chip" data-k="data science">Data science</button><button class="chip" data-k="machine learning">Machine learning</button><button class="chip" data-k="scikit-learn">Scikit-learn</button><button class="chip" data-k="ollama">Local LLMs (Ollama)</button><button class="chip" data-k="embeddings">Embeddings</button></div></div>
+<div><h3>Web</h3><div class="chips"><button class="chip" data-k="html5">HTML5</button><button class="chip" data-k="css3">CSS3</button><button class="chip" data-k="javascript">JavaScript</button><button class="chip" data-k="django">Django</button><button class="chip" data-k="flask">Flask</button><button class="chip" data-k="streamlit">Streamlit</button><button class="chip" data-k="mysql">MySQL</button></div></div>
+<div><h3>Tools and soft skills</h3><div class="chips"><button class="chip" data-k="vs code">VS Code</button><button class="chip" data-k="colab">Google Colab</button><button class="chip" data-k="jupyter">Jupyter Notebook</button><button class="chip" data-k="x">Technical presentation</button><button class="chip" data-k="x">Problem solving</button><button class="chip" data-k="x">Teamwork</button><button class="chip" data-k="x">Communication</button></div></div>
 </div></div></section>
 
-<section id="certs" style="background:color-mix(in srgb,var(--surface) 55%,transparent)"><div class="wrap"><h2>Certifications</h2></div><div class="stack" id="stack" style="--n:8"><div class="stage"><div class="wrap"><div class="cards"><article class="cc k0"><small>NPTEL</small><div><h3>Python for Data Science</h3><p>Score 93%, Elite Gold</p></div></article><article class="cc k1"><small>Deloitte</small><div><h3>Data Analytics Job Simulation</h3><p>Data Analysis & Forensic Technology · Apr 2026</p></div></article><article class="cc k2"><small>Deloitte</small><div><h3>Technology Job Simulation</h3><p>Coding & Development · Apr 2026</p></div></article><article class="cc k3"><small>Microsoft</small><div><h3>Introduction to Generative AI Studio</h3><p>Apr 2026</p></div></article><article class="cc k0"><small>Microsoft</small><div><h3>Introduction to Data Science</h3><p>Apr 2026</p></div></article><article class="cc k1"><small>Microsoft</small><div><h3>Introduction to Data Analytics</h3><p>Apr 2026</p></div></article><article class="cc k2"><small>Cisco</small><div><h3>Introduction to Modern AI</h3><p>Dec 2025</p></div></article><article class="cc k3"><small>Cisco</small><div><h3>Apply AI: Analyze Customer Reviews</h3><p>Dec 2025</p></div></article></div><p class="count" id="cnt" aria-hidden="true"></p></div></div></div></section>
+<section id="certs" style="background:color-mix(in srgb,var(--surface) 55%,transparent)"><div class="wrap"><h2>Certifications</h2><div class="cards"><article class="cc k0"><small>NPTEL</small><div><h3>Python for Data Science</h3><p>Score 93%, Elite Gold</p></div></article><article class="cc k1"><small>Deloitte</small><div><h3>Data Analytics Job Simulation</h3><p>Data Analysis & Forensic Technology · Apr 2026</p></div></article><article class="cc k2"><small>Deloitte</small><div><h3>Technology Job Simulation</h3><p>Coding & Development · Apr 2026</p></div></article><article class="cc k3"><small>Microsoft</small><div><h3>Introduction to Generative AI Studio</h3><p>Apr 2026</p></div></article><article class="cc k0"><small>Microsoft</small><div><h3>Introduction to Data Science</h3><p>Apr 2026</p></div></article><article class="cc k1"><small>Microsoft</small><div><h3>Introduction to Data Analytics</h3><p>Apr 2026</p></div></article><article class="cc k2"><small>Cisco</small><div><h3>Introduction to Modern AI</h3><p>Dec 2025</p></div></article><article class="cc k3"><small>Cisco</small><div><h3>Apply AI: Analyze Customer Reviews</h3><p>Dec 2025</p></div></article></div></div></section>
 
 <section id="contact"><div class="wrap"><svg id="bloom" width="96" height="96" style="display:block;margin:0 auto 8px" viewBox="-40 -40 80 80" aria-hidden="true"><g id="flg"><g transform="rotate(0)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c1)"/></g><g transform="rotate(45)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c2)"/></g><g transform="rotate(90)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c3)"/></g><g transform="rotate(135)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c4)"/></g><g transform="rotate(180)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c1)"/></g><g transform="rotate(225)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c2)"/></g><g transform="rotate(270)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c3)"/></g><g transform="rotate(315)"><ellipse class="pt" cx="0" cy="-17" rx="8" ry="17" style="fill:var(--c4)"/></g><circle r="6" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/></g></svg><h2>Let’s talk</h2>
 <p>I’m looking for a data science or AI/ML internship. Email me:</p>
@@ -228,15 +239,6 @@ pts.forEach(q=>q.style.transform='scaleY('+(.08+.92*k)+')');bl.style.opacity=.25
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});
 if('ResizeObserver' in window)new ResizeObserver(build).observe(main);addEventListener('resize',build);addEventListener('load',build);build();
-const st=document.getElementById('stack');
-if(st&&document.documentElement.classList.contains('js')){
-const cc=[...st.querySelectorAll('.cc')],n=cc.length,cnt=document.getElementById('cnt'),rots=[0,-5,4,-3,5,-4,3,-5];let pt=false;
-function paint(){pt=false;const vh=innerHeight,r=st.getBoundingClientRect(),f=cl(-r.top/Math.max(1,r.height-vh),0,1)*(n-1);
-cc.forEach((c,i)=>{const d=f-i,a=cl(d+1,0,1),dp=Math.max(0,d);
-c.style.transform='translateY('+((1-a)*vh*.9-dp*12)+'px) rotate('+(rots[i]*cl(d,0,1)+(1-a)*(i%2?7:-7))+'deg) scale('+(1-Math.min(dp,4)*.035)+')';
-c.style.zIndex=i;c.style.opacity=dp>4.5?0:1});
-cnt.textContent=(Math.min(n,Math.round(f)+1))+' of '+n+' certifications'}
-addEventListener('scroll',()=>{if(!pt){pt=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint()}
 })();
 document.querySelectorAll('.tog').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.proj'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Hide details':'Show details'}));
 const note=document.getElementById('note'),def=note.textContent;
@@ -248,9 +250,20 @@ cards.forEach(c=>c.classList.remove('hit','dim'));
 if(!on){note.textContent=def;return}
 ch.setAttribute('aria-pressed','true');
 const k=ch.dataset.k;let n=0;
-cards.forEach(c=>{const m=k!=='x'&&c.dataset.tags.split(' ').join(' ').includes(k)&&(c.dataset.tags.includes(k));c.classList.add(m?'hit':'dim');if(m)n++});
+cards.forEach(c=>{const m=k!=='x'&&(' '+c.dataset.tags+' ').includes(' '+k+' ');c.classList.add(m?'hit':'dim');if(m)n++});
 note.textContent=n?`${ch.textContent} appears in ${n} project${n>1?'s':''}.`:`${ch.textContent} isn’t tied to a specific project, but it’s part of how I work.`;
 document.getElementById('projects').scrollIntoView({behavior:'smooth'})}));
+const grid=document.querySelector('#certs .cards');
+if(document.documentElement.classList.contains('js')){
+const cards=[...grid.children];
+cards.forEach((c,i)=>{c.style.animationDelay=i*90+'ms';
+c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');
+c.style.transform=`perspective(700px) rotateX(${(.5-y)*12}deg) rotateY(${(x-.5)*12}deg) translateY(-4px)`});
+c.addEventListener('pointerleave',()=>c.style.transform='')});
+if('IntersectionObserver' in window)new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){grid.classList.add('on');o.disconnect()}},{threshold:.15}).observe(grid);
+else grid.classList.add('on');
+}
 </script>
 </body>
 </html>
